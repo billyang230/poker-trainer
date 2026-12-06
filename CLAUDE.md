@@ -10,7 +10,7 @@
 
 做一個手機友善的網頁德州撲克練習工具，教學由淺入深，讓學習者最後能在 Natural8（N8）的 NL2 6-max 穩定獲利。
 
-第一個可玩版本是 6-max 翻前開加注（RFI）範圍練習。課程與範圍以資料檔放在 `content/`，教練 Ace 的規格到達後直接投入，不必改引擎。
+第一個可玩版本是規格 L1：6-max 翻前開加注（RFI）範圍練習。課程規格在 `docs/course_spec.md`，範圍在 `content/ranges/ranges.json`。之後依 L2–L9 擴充，不必為了加關去改核心規則（有新規格時只改資料與對應關卡）。
 
 ---
 
@@ -26,7 +26,7 @@
    - 登入或授權任何外部服務
    - 額度或帳務問題（例如改倉庫可見性、加付款來跑 Actions）
 6. **不要使用 Vercel、Supabase、Railway，也不要開付費方案。** 部署只用 GitHub Pages（Actions）。需要新的託管或後端時，先問浚昇。
-7. **教練 Ace 的範圍是評分標準。** 已確認的範圍（目前：6-max UTG RFI）只能依他的新規格修改。HJ／CO／BTN／SB 目前是暫定（每個位置比前一個位置放寬一檔），教練規格到達後再替換，並把檔案中的 `provisional` 改為 `false`。沒有規格就不要發明一套當成「已確認答案」。
+7. **教練 Ace 的課程規格 v1.0（`docs/course_spec.md`）是教學、範圍、評分與通關的唯一標準。** 機器可讀範圍在 `content/ranges/ranges.json`（與第 3 章、第 6.2 節相同）。已確認的範圍只能依教練新規格修改，不要自行改手牌清單或用百分比反推。規格未涵蓋的情境（例如 BB 對 UTG）v1.0 不出題。對規格有疑問時，請向浚昇（GitHub：billyang230）提出，由他轉給教練，不要自己發明答案。
 8. 技術棧與星球傳說對齊：TypeScript、Vite、Vitest、`tsc`，UI 用原生 TypeScript + DOM（不為了新畫面擅自加入 React 等框架，除非先問過）。Node 20（見 `.nvmrc`）。
 9. 隨機與模擬都要可注入種子，測試禁止依賴 `Math.random()`。
 10. 回覆與文件使用繁體中文。
@@ -35,34 +35,34 @@
 
 ## 目前進度
 
-- 倉庫已建立為公開倉，CI（test／typecheck／build）與 GitHub Pages 工作流程已就位。
-- 6-max RFI 範圍資料已放入 `content/ranges/`：UTG 為教練 2026-12-06 確認版；HJ／CO／BTN／SB 為暫定。
-- 入口頁只是骨架，**RFI 練習關卡尚未實作**。請從 `docs/roadmap.md` 的 M1 開始（先做 13×13 矩陣元件，再做開關練習與評分，再做本機進度與錯題列表）。一次只做一個 issue。
+- 倉庫已建立為公開倉，CI（test／typecheck／build）與 GitHub Pages 工作流程已就位。入口頁已上線，**練習關卡尚未實作**。
+- 教練規格 v1.0 已入庫：`docs/course_spec.md`、`content/ranges/ranges.json`。載入驗證（第 7 章第 1 項）與 `RAKE_PCT = 0.05`（第 0 章）已有單測。先前暫定的 HJ／CO／BTN／SB 分檔已刪除，改以教練表為準。
+- 下一步請從 GitHub 議題 #1 開始：13×13 矩陣元件，然後 #2 L1 練習與評分，然後 #3 本機進度。一次只做一個 issue。細節見 `docs/roadmap.md`。
 - Claude GitHub App 與倉庫秘密 `CLAUDE_CODE_OAUTH_TOKEN` 若尚未設定，`@claude` 不會成功；這兩步只能由浚昇在 GitHub 設定，其他人不能複製秘密值。
 
 ---
 
 ## 待辦清單（優先順序）
 
-1. **M1-1** 13×13 範圍矩陣元件（手機可點），讀取 `content/ranges/`。
-2. **M1-2** 翻前 RFI 開關練習：依位置出題、對照參考範圍即時評分與模板解說、通關條件（建議 ≥50 手且正確率 ≥85%）。這是第一個可玩版本。
-3. **M1-3** 本機進度（`localStorage`）、通關紀錄、錯題列表、匯出／匯入。
-4. **M2-1** 課程與關卡資料格式、解鎖規則。
-5. **M2-2** 翻前情境題引擎（面對開牌、3bet、4bet）。
-6. **M2-3** 對 3bet／再加注範圍練習（無教練規格時只做格式與空殼，畫面標待規格）。
-7. **M3-1** 牌組、可注入種子的洗牌、手牌評價器與固定牌例測試。
-8. **M3-2** 權益蒙地卡羅（Web Worker）。
-9. **M3-3** 翻後情境題（資料驅動啟發式）。
-10. **M4-1** 六人桌遊戲狀態機（盲注、邊池、攤牌）。
-11. **M4-2** NL2 機器人：nit、TAG、LAG、calling station、maniac、fish。
-12. **M4-3** 模擬牌桌 UI（手機直式）與每手即時評分。
-13. **M4-4** 固定種子的大量手牌健全性模擬（完整 10 萬手用 `sim` 指令；CI 可用較少手數）。
-14. **M5-1** 弱點統計與複習建議。
-15. **M5-2** PWA 可安裝與離線快取課程／範圍。
-16. **M5-3** 接入教練完整課程規格（到達後才做）。
-17. **M5-4** 手機操作與說明打磨。
+依 `docs/roadmap.md` 與 GitHub 議題，對應規格 L1–L9 與第 7 章驗收：
 
-詳細驗收條件見 `docs/roadmap.md` 與架構說明 `docs/architecture.md`。
+1. **#1** 13×13 範圍矩陣元件（手機可點、滑動塗色，第 7 章第 5 項、§0.2）。
+2. **#2** L1 練習與即時評分（第 4 章 L1、§2、§5.1 L1）。這是第一個可玩版本。
+3. **#3** 本機進度、通關、錯題與 Leitner 複習（§6.3–6.4、§5.3）。
+4. **L2** 3bet 與面對 3bet（第 4 章 L2、§5.1 L2）。
+5. **公式與分類單測**（第 7 章第 2–3 項），可與 L4／L5／L6／L8 一併或先做。
+6. **L3** 翻牌 c-bet。
+7. **L4** 牌面結構。
+8. **L5** 底池賠率、勝率、outs、隱含賠率。
+9. **L6** 價值／詐唬比例、MDF。
+10. **L7** 河牌決策。
+11. **L8** 對手類型與剝削。
+12. **L9** 資金管理與 tilt。
+13. **題庫一致性與講解模板**（第 7 章第 4、6 項）。
+14. **§5.4** 結業考、模擬 300 手、NL2 Ready 檢核表。
+15. **PWA** 與手機打磨。
+
+詳細驗收條件見各 issue、`docs/roadmap.md` 與 `docs/course_spec.md`。
 
 ---
 
@@ -71,7 +71,8 @@
 - **2026-12-06 公開倉庫（方案 A）。** 同一 GitHub 帳號的私有倉 Actions 免費額度已用完（星球傳說），私有倉會互相搶同一池 included compute。公開倉使用標準 GitHub-hosted runners 不計額度（見 [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) 與 [Choosing the runner for a job](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job)）。不要改回私有，也不要為了跑 Actions 去加付款方式。
 - **2026-12-06 用 GitHub Pages，不用 Vercel。** 避免再做一次登入或授權，也不開付費方案。Pages 由 Actions 建置 `web/dist` 後部署，網址為 `https://billyang230.github.io/poker-trainer/`。
 - **2026-12-06 不上 Supabase／Railway、暫不做雲端同步。** 同樣是為了避免登入授權與金鑰。進度先存在瀏覽器本機。
-- **2026-12-06 UTG RFI 採用教練範圍；其他位置暫定。** 教練提供：`77+, A2s-AKs, KQs, KJs, KTs, QJs, JTs, ATo+, KQo`。HJ／CO／BTN／SB 各比前一位置放寬一檔，檔案標 `provisional: true`，等教練規格再替換。BTN／SB 在 NL2 實戰可能更寬，暫定刻意保守。
+- **2026-12-06 UTG RFI 先採用教練當時提供的清單；其他位置曾為暫定。** 已被下一則取代。
+- **2026-12-06 教練規格 v1.0 到達，成為唯一標準。** 收到 `docs/course_spec.md` 與 `content/ranges/ranges.json`。UTG 維持 176 組合（13.3%），與先前教練清單相同。HJ／CO／BTN／SB 改用教練表（16.4%／26.7%／42.1%／38.2%），並新增 BB vs BTN、面對 3bet／4bet 等表。包含關係為 `UTG ⊂ HJ ⊂ CO ⊂ BTN` 且 `SB ⊂ BTN`（SB 不是比 BTN 更寬）。抽水常數 `RAKE_PCT = 0.05`。範圍之後只依教練規格更新。
 - **2026-12-06 技術棧對齊星球傳說。** TypeScript + Vite + Vitest + `tsc`，UI 不引入 React，減少新依賴，CI 慣例一致。
 - **2026-12-06 本檔的用途。** 讓浚昇在其他助手額度用完時，仍可用手機 Claude App 的 Code，或在 issue／PR 留言 `@claude`，由 Claude 依本檔單獨繼續。
 

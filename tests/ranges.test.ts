@@ -2,105 +2,140 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { RAKE_PCT } from '../src/constants';
 import {
-  assertChartIntegrity,
+  ACTION_CODES,
+  EXPECTED_COMBOS,
+  RANGE_IDS,
+  RANK_ORDER,
+  actionFor,
   comboCountOf,
-  isInRange,
-  normalizeHand,
-  totalCombos,
-  type RangeChart,
+  computeBorderline,
+  handAt,
+  loadRangeFile,
+  parseRangeFile,
+  RangeValidationError,
+  type ActionCode,
+  type RangeFile,
 } from '../src/ranges';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const raw = JSON.parse(
+  readFileSync(join(root, 'content', 'ranges', 'ranges.json'), 'utf8'),
+) as unknown;
 
-function loadChart(id: string): RangeChart {
-  const raw = readFileSync(join(root, 'content', 'ranges', `${id}.json`), 'utf8');
-  return JSON.parse(raw) as RangeChart;
-}
-
-function loadIndex() {
-  const raw = readFileSync(join(root, 'content', 'ranges', 'index.json'), 'utf8');
-  return JSON.parse(raw) as {
-    charts: Array<{ id: string; position: string; provisional: boolean }>;
-  };
-}
-
-describe('normalizeHand', () => {
-  it('keeps pairs and suited/offsuit in high-low order', () => {
-    expect(normalizeHand('aa')).toBe('AA');
-    expect(normalizeHand('AKs')).toBe('AKs');
-    expect(normalizeHand('kao')).toBe('AKo');
-    expect(normalizeHand('9Ts')).toBe('T9s');
-  });
-
-  it('rejects malformed strings', () => {
-    expect(() => normalizeHand('AK')).toThrow();
-    expect(() => normalizeHand('AKz')).toThrow();
-    expect(() => normalizeHand('AAs')).toThrow();
+describe('RAKE_PCT', () => {
+  it('is 5% as a tunable constant (spec §0)', () => {
+    expect(RAKE_PCT).toBe(0.05);
   });
 });
 
-describe('combo counts', () => {
-  it('uses 6/4/12 for pair/suited/offsuit', () => {
-    expect(comboCountOf('AA')).toBe(6);
-    expect(comboCountOf('AKs')).toBe(4);
-    expect(comboCountOf('AKo')).toBe(12);
-    expect(totalCombos(['AA', 'AKs', 'AKo'])).toBe(22);
-  });
-});
+describe('ranges.json (§6.2 / ch.7.1)', () => {
+  const file = loadRangeFile(raw);
 
-describe('6-max RFI charts', () => {
-  const index = loadIndex();
-  const utg = loadChart('rfi-6max-utg');
-  const hj = loadChart('rfi-6max-hj');
-  const co = loadChart('rfi-6max-co');
-  const btn = loadChart('rfi-6max-btn');
-  const sb = loadChart('rfi-6max-sb');
-
-  it('lists five RFI positions and no BB chart', () => {
-    expect(index.charts.map((c) => c.position)).toEqual(['UTG', 'HJ', 'CO', 'BTN', 'SB']);
+  it('matches the §6.2 top-level schema', () => {
+    expect(file.version).toBe('1.0');
+    expect(file.rank_order).toBe(RANK_ORDER);
+    expect(file.rank_order).toHaveLength(13);
+    expect(Object.keys(file.ranges)).toEqual([...RANGE_IDS]);
   });
 
-  it('marks only UTG as coach-confirmed', () => {
-    expect(utg.provisional).toBe(false);
-    expect(utg.source).toBe('coach-2026-12-06');
-    expect(hj.provisional).toBe(true);
-    expect(co.provisional).toBe(true);
-    expect(btn.provisional).toBe(true);
-    expect(sb.provisional).toBe(true);
-  });
-
-  it('checks integrity of every shipped chart', () => {
-    for (const entry of index.charts) {
-      assertChartIntegrity(loadChart(entry.id));
+  it('gives every range a 13×13 matrix of 169 valid action codes', () => {
+    for (const id of RANGE_IDS) {
+      const chart = file.ranges[id]!;
+      expect(chart.matrix, id).toHaveLength(13);
+      expect(chart.matrix.flat(), id).toHaveLength(169);
+      for (const cell of chart.matrix.flat()) {
+        expect(ACTION_CODES, `${id} ${cell}`).toContain(cell);
+      }
     }
   });
 
-  it('includes the coach UTG set and excludes the first notch', () => {
+  it('keeps matrix cells and action lists in two-way sync, with no overlapping hands', () => {
+    for (const id of RANGE_IDS) {
+      const chart = file.ranges[id]!;
+      const seen = new Set<string>();
+      for (let i = 0; i < 13; i++) {
+        for (let j = 0; j < 13; j++) {
+          const hand = handAt(i, j);
+          const code = chart.matrix[i]![j] as ActionCode;
+          expect(actionFor(chart, hand), `${id} ${hand}`).toBe(code);
+          if (code !== 'F') {
+            expect(seen.has(hand), `${id} duplicate ${hand}`).toBe(false);
+            seen.add(hand);
+          }
+        }
+      }
+    }
+  });
+
+  it('matches combo counts in §3.1 and 1326 combos per matrix', () => {
+    for (const id of RANGE_IDS) {
+      const chart = file.ranges[id]!;
+      const total = chart.matrix.flat().reduce((n, _c, idx) => {
+        const i = Math.floor(idx / 13);
+        const j = idx % 13;
+        return n + comboCountOf(handAt(i, j));
+      }, 0);
+      expect(total, id).toBe(1326);
+      for (const [code, expected] of Object.entries(EXPECTED_COMBOS[id])) {
+        const hands = chart.actions[code as ActionCode] ?? [];
+        expect(hands.reduce((n, h) => n + comboCountOf(h), 0), `${id} ${code}`).toBe(expected);
+        expect(chart.combos[code as ActionCode], `${id} ${code}`).toBe(expected);
+      }
+    }
+  });
+
+  it('keeps RFI subsets UTG ⊂ HJ ⊂ CO ⊂ BTN and SB ⊂ BTN', () => {
+    const r = (id: (typeof RANGE_IDS)[number]) => new Set(file.ranges[id]!.actions.R);
+    const utg = r('RFI_UTG');
+    const hj = r('RFI_HJ');
+    const co = r('RFI_CO');
+    const btn = r('RFI_BTN');
+    const sb = r('RFI_SB');
+    expect([...utg].every((h) => hj.has(h))).toBe(true);
+    expect([...hj].every((h) => co.has(h))).toBe(true);
+    expect([...co].every((h) => btn.has(h))).toBe(true);
+    expect([...sb].every((h) => btn.has(h))).toBe(true);
+    expect(utg.size).toBe(30);
+    expect(hj.size).toBeGreaterThan(utg.size);
+  });
+
+  it('includes the coach UTG list (77+, A2s–AKs, KQs/KJs/KTs/QJs/JTs, ATo+, KQo)', () => {
+    const utg = file.ranges.RFI_UTG!;
     for (const hand of ['AA', '77', 'A2s', 'AKs', 'KTs', 'QJs', 'JTs', 'ATo', 'AKo', 'KQo']) {
-      expect(isInRange(utg, hand), hand).toBe(true);
+      expect(actionFor(utg, hand), hand).toBe('R');
     }
-    for (const hand of ['66', '22', 'A9o', 'KJo', 'K9s', 'QTs']) {
-      expect(isInRange(utg, hand), hand).toBe(false);
+    for (const hand of ['66', '22', 'A9o', 'KJo', 'K9s', 'Q9s', '98s']) {
+      expect(actionFor(utg, hand), hand).toBe('F');
     }
+    expect(actionFor(file.ranges.RFI_HJ!, '66')).toBe('R');
+    expect(actionFor(file.ranges.RFI_HJ!, 'KJo')).toBe('R');
   });
 
-  it('makes each later position a superset one notch looser', () => {
-    const chain: Array<[RangeChart, RangeChart, string[]]> = [
-      [utg, hj, hj.notchAdded ?? []],
-      [hj, co, co.notchAdded ?? []],
-      [co, btn, btn.notchAdded ?? []],
-      [btn, sb, sb.notchAdded ?? []],
-    ];
-    for (const [tighter, looser, added] of chain) {
-      for (const hand of tighter.hands) {
-        expect(isInRange(looser, hand), `${looser.position} should include ${hand}`).toBe(true);
-      }
-      expect(added.length).toBeGreaterThan(0);
-      for (const hand of added) {
-        expect(isInRange(tighter, hand), `${tighter.position} should not include ${hand}`).toBe(false);
-        expect(isInRange(looser, hand), `${looser.position} should include ${hand}`).toBe(true);
-      }
+  it('stores borderline cells that match the §0.2 neighbor rule', () => {
+    for (const id of RANGE_IDS) {
+      const chart = file.ranges[id]!;
+      expect([...chart.borderline].sort()).toEqual([...computeBorderline(chart.matrix)].sort());
     }
+  });
+});
+
+describe('validator rejects broken files', () => {
+  it('throws when a matrix is not 13×13', () => {
+    const broken = structuredClone(raw) as RangeFile;
+    broken.ranges.RFI_UTG!.matrix = broken.ranges.RFI_UTG!.matrix.slice(0, 12);
+    expect(() => loadRangeFile(broken)).toThrow(RangeValidationError);
+  });
+
+  it('throws when an action list disagrees with the matrix', () => {
+    const broken = structuredClone(raw) as RangeFile;
+    broken.ranges.RFI_UTG!.actions.R = (broken.ranges.RFI_UTG!.actions.R ?? []).filter((h) => h !== 'KQo');
+    expect(() => loadRangeFile(broken)).toThrow(RangeValidationError);
+  });
+
+  it('parses schema but validate still runs via loadRangeFile', () => {
+    const file = parseRangeFile(raw);
+    expect(file.ranges.RFI_UTG).toBeDefined();
   });
 });

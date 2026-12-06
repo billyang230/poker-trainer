@@ -30,7 +30,7 @@ npm run web:build
 
 ## 範圍資料
 
-`content/ranges/` 是 6-max NL2 的 RFI 參考範圍。UTG 已由教練確認；HJ／CO／BTN／SB 為暫定（每個位置比前一個位置放寬一檔），待教練規格替換。
+課程規格在 [`docs/course_spec.md`](docs/course_spec.md)。機器可讀範圍在 [`content/ranges/ranges.json`](content/ranges/ranges.json)（與規格第 3 章、第 6.2 節相同）。抽水常數為 `RAKE_PCT = 0.05`。
 
 ## 授權
 

@@ -1,9 +1,10 @@
-# 6-max RFI 範圍資料
+# 範圍資料
 
-這批檔案是 NL2 6-max 的翻前開加注（RFI）參考範圍，供練習關卡評分使用。
+唯一來源：`ranges.json`（教練 Ace 課程規格 v1.0，與 `docs/course_spec.md` 第 3 章、第 6.2 節相同）。
 
-- `rfi-6max-utg.json`：教練於 2026-12-06 確認。`77+, A2s-AKs, KQs, KJs, KTs, QJs, JTs, ATo+, KQo`。
-- `rfi-6max-hj.json`、`rfi-6max-co.json`、`rfi-6max-btn.json`、`rfi-6max-sb.json`：**暫定**。每個位置比前一個位置放寬一檔（見各檔 `notchAdded`）。教練規格到達後整份替換，並把 `provisional` 改為 `false`。
-- BB 沒有 RFI 表，因為大盲已經在池裡。
+- 12 個 13×13 純策略矩陣。格子代碼：`R` 開池加注、`3` 3bet、`4` 4bet、`5` 5bet（全下）、`C` 跟注、`F` 棄牌。
+- 涵蓋 UTG／HJ／CO／BTN／SB 的 RFI，以及 BB vs BTN、SB vs BTN、BTN vs CO、面對 3bet、面對 4bet。
+- v1.0 不出題的情境（例如 BB 對 UTG）沒有對應表，不要自行發明範圍。
+- 已確認的範圍只能依教練新規格修改。載入時必須通過 `src/ranges.ts` 的驗證（見規格第 7 章第 1 項）。
 
-組合數以 1,326 個起手組合為分母。BTN／SB 在 NL2 實戰可能更寬，這批暫定刻意保守，只為了先做出可練習的版本。
+先前依「每個位置放寬一檔」暫定的分檔（`rfi-6max-*.json`）已刪除，改以本檔為準。BTN／SB 以教練表為準（SB ⊂ BTN，不是比 BTN 更寬）。
