@@ -35,7 +35,8 @@
 
 ## 目前進度
 
-- 倉庫已建立為公開倉，CI（test／typecheck／build）與 GitHub Pages 工作流程已就位。入口頁已上線，**練習關卡尚未實作**。
+- 倉庫已建立為公開倉，CI（test／typecheck／build）與 GitHub Pages 工作流程已就位。
+- **#1 13×13 矩陣元件已完成**：純邏輯在 `src/matrix.ts`（佈局、代碼循環、塗色），DOM 元件在 `web/src/ui/matrix.ts`（觸控滑動連續塗色、每格手牌名＋代碼文字、Okabe–Ito 色盲友善色、紅框錯格／綠框漏標）。網頁可依範圍 id 檢視參考範圍並自由塗色（`web/src/ui/rangeView.ts`）。
 - 教練規格 v1.0 已入庫，並已同步教練對四則澄清的修訂版（`docs/course_spec.md`）。`content/ranges/ranges.json` 與教練檔位元組一致、沒有變動。載入驗證（第 7 章第 1 項）與 `RAKE_PCT = 0.05` 已有單測。題庫載入器接受舊寫法 `answer_ref` 作為 `answer.range_ref` 的別名（`src/questions.ts`）。先前暫定分檔已刪除。
 - 下一步請從 GitHub 議題 #1 開始：13×13 矩陣元件，然後 #2 L1 練習與評分，然後 #3 本機進度。一次只做一個 issue。細節見 `docs/roadmap.md`。
 - Claude GitHub App 與倉庫秘密 `CLAUDE_CODE_OAUTH_TOKEN` 若尚未設定，`@claude` 不會成功；這兩步只能由浚昇在 GitHub 設定，其他人不能複製秘密值。
@@ -46,7 +47,7 @@
 
 依 `docs/roadmap.md` 與 GitHub 議題，對應規格 L1–L9 與第 7 章驗收：
 
-1. **#1** 13×13 範圍矩陣元件（手機可點、滑動塗色，第 7 章第 5 項、§0.2）。
+1. ~~**#1** 13×13 範圍矩陣元件~~（已完成）。
 2. **#2** L1 練習與即時評分（第 4 章 L1、§2、§5.1 L1）。這是第一個可玩版本。
 3. **#3** 本機進度、通關、錯題與 Leitner 複習（§6.3–6.4、§5.3）。
 4. **L2** 3bet 與面對 3bet（第 4 章 L2、§5.1 L2）。
