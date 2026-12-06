@@ -24,7 +24,7 @@ body {
 }
 
 .page {
-  width: min(40rem, calc(100% - 2rem));
+  width: min(40rem, calc(100% - 1.5rem));
   margin: 0 auto;
   padding: 1.5rem 0 3rem;
 }
@@ -84,3 +84,207 @@ body {
   font-size: 0.8rem;
   white-space: nowrap;
 }
+
+.small { font-size: 0.85rem; }
+
+.field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.2rem 0 0.4rem;
+}
+
+select, .btn {
+  font: inherit;
+  color: var(--ink);
+  background: #0d2e23;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  min-height: 2.75rem;
+}
+
+.btn { cursor: pointer; }
+.btn.primary { background: var(--accent); color: #1b1608; border-color: transparent; font-weight: 700; }
+.btn.ghost { background: transparent; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* ── 13×13 矩陣 ─────────────────────────────────────────── */
+
+:root {
+  /* Okabe–Ito 色盲友善色系；每格另附代碼文字 */
+  --code-R: #d55e00;
+  --code-3: #cc79a7;
+  --code-4: #0072b2;
+  --code-5: #f0e442;
+  --code-C: #009e73;
+  --code-F: #2a3b35;
+}
+
+.matrix-wrap {
+  margin: 0.5rem -0.6rem 0;
+}
+
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 1px;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.matrix.readonly { touch-action: auto; }
+
+.cell {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font: inherit;
+  font-size: clamp(0.5rem, 2.35vw, 0.78rem);
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  background: var(--code-F);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cell:disabled { cursor: default; opacity: 1; color: #fff; }
+.cell .hand { font-weight: 600; letter-spacing: -0.02em; }
+.cell .code { font-size: 0.8em; opacity: 0.85; margin-top: 0.12em; }
+.cell[data-code="F"] { color: #a9b8b1; }
+.cell[data-code="F"] .code { opacity: 0.45; }
+.cell[data-code="R"] { background: var(--code-R); }
+.cell[data-code="3"] { background: var(--code-3); color: #1a0d16; }
+.cell[data-code="4"] { background: var(--code-4); }
+.cell[data-code="5"] { background: var(--code-5); color: #1b1a05; }
+.cell[data-code="C"] { background: var(--code-C); }
+.cell[data-kind="pair"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+.cell[data-mark]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cell[data-mark="wrong"]::after { box-shadow: inset 0 0 0 3px #ff3b3b; }
+.cell[data-mark="missed"]::after { box-shadow: inset 0 0 0 3px #3bff8a; }
+.cell:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; z-index: 1; }
+
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  padding: 0;
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+}
+.legend li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.swatch {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--code-F);
+}
+.swatch[data-code="R"] { background: var(--code-R); }
+.swatch[data-code="3"] { background: var(--code-3); color: #1a0d16; }
+.swatch[data-code="4"] { background: var(--code-4); }
+.swatch[data-code="5"] { background: var(--code-5); color: #1b1a05; }
+.swatch[data-code="C"] { background: var(--code-C); }
+
+/* ── 分頁與 L1 練習 ─────────────────────────────────────── */
+
+.tabs { display: flex; gap: 0.4rem; margin-top: 0.5rem; }
+.tab {
+  flex: 1;
+  font: inherit;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.55rem 0.8rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.tab[aria-selected="true"] { color: #1b1608; background: var(--accent); border-color: transparent; font-weight: 700; }
+
+.menu { display: grid; gap: 0.6rem; }
+.menu-item {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.75rem 0 0.2rem;
+  border-top: 1px solid var(--line);
+}
+.menu-item .row { margin-top: 0.35rem; }
+
+.qhead { display: flex; justify-content: space-between; align-items: baseline; }
+.timer { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent); }
+.timebar { height: 4px; background: var(--line); border-radius: 2px; margin: 0.4rem 0 0.2rem; overflow: hidden; }
+.timebar-fill { height: 100%; width: 100%; background: var(--accent); transition: width 0.2s linear; }
+.timebar.low .timebar-fill { background: #ff6b5b; }
+
+.prompt { font-size: 1.15rem !important; line-height: 1.5; margin: 0.7rem 0 !important; }
+
+.options { display: grid; gap: 0.5rem; }
+.options.grid3 { grid-template-columns: repeat(3, 1fr); }
+.option { min-height: 3.25rem; font-size: 1.05rem; }
+.option.is-correct, .option.is-correct:disabled { background: #1f6b47; border-color: #3bff8a; opacity: 1; }
+.option.is-wrong, .option.is-wrong:disabled { background: #6b2a22; border-color: #ff6b5b; opacity: 1; }
+
+.order-picked {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.6rem;
+  min-height: 1.6rem;
+  margin: 0.8rem 0 0;
+  padding-left: 1.2rem;
+  font-weight: 700;
+}
+
+.feedback:empty { display: none; }
+.feedback { margin-top: 1rem; padding-top: 0.6rem; border-top: 1px solid var(--line); }
+.verdict { font-size: 1.2rem; font-weight: 800; margin: 0.2rem 0; }
+.verdict.ok { color: #6ee7a8; }
+.verdict.ng { color: #ff8a7a; }
+.explain { background: rgba(0, 0, 0, 0.18); border-radius: 0.6rem; padding: 0.6rem 0.75rem; }
+.big { font-size: 2.4rem; font-weight: 800; margin: 0.2rem 0; }
+
+.checks { list-style: none; padding: 0; margin: 0; }
+.checks li { display: flex; gap: 0.6rem; padding: 0.5rem 0; border-top: 1px solid var(--line); }
+.checks li:first-child { border-top: 0; }
+.checks .mark { width: 1.2rem; text-align: center; color: var(--muted); font-weight: 800; }
+.checks li.ok .mark { color: #6ee7a8; }
+
+[hidden] { display: none !important; }

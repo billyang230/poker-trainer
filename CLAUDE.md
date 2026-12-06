@@ -35,9 +35,18 @@
 
 ## 目前進度
 
-- 倉庫已建立為公開倉，CI（test／typecheck／build）與 GitHub Pages 工作流程已就位。入口頁已上線，**練習關卡尚未實作**。
+- 倉庫已建立為公開倉，CI（test／typecheck／build）與 GitHub Pages 工作流程已就位。
+- **#1 13×13 矩陣元件已完成**：純邏輯在 `src/matrix.ts`（佈局、代碼循環、塗色），DOM 元件在 `web/src/ui/matrix.ts`（觸控滑動連續塗色、每格手牌名＋代碼文字、Okabe–Ito 色盲友善色、紅框錯格／綠框漏標）。網頁可依範圍 id 檢視參考範圍並自由塗色（`web/src/ui/rangeView.ts`）。
 - 教練規格 v1.0 已入庫，並已同步教練對四則澄清的修訂版（`docs/course_spec.md`）。`content/ranges/ranges.json` 與教練檔位元組一致、沒有變動。載入驗證（第 7 章第 1 項）與 `RAKE_PCT = 0.05` 已有單測。題庫載入器接受舊寫法 `answer_ref` 作為 `answer.range_ref` 的別名（`src/questions.ts`）。先前暫定分檔已刪除。
-- 下一步請從 GitHub 議題 #1 開始：13×13 矩陣元件，然後 #2 L1 練習與評分，然後 #3 本機進度。一次只做一個 issue。細節見 `docs/roadmap.md`。
+- **#2 L1 練習與即時評分已完成（第一個可玩版本）**：
+  - `src/l1.ts`：L1-A～E 出題、§2.5 抽樣（`HandSampler`，50/30/20、10 題內不重複）、第 4 章 L1 講解（`reason` 三條規則＋無變數的補充句）、§5.1 通關判定 `checkL1Pass`、「重做同類題」。
+  - `src/grading.ts`：§2.2 矩陣評分（`cell_accuracy`、`wrong_cells`、`missed_non_border`、`combo_weighted_error`，逾時算錯）。
+  - `src/questions.ts`：題目型別、`resolveAnswer`（有 `range_ref` 一律查表）、`gradeQuestion`、題庫一致性檢查（第 7 章第 4 項）。
+  - `src/templates.ts`：講解模板，缺變數丟 `TemplateError`（第 7 章第 6 項）。`src/rng.ts`：可注入種子的亂數。
+  - `content/questions/L1.json`：規格第 4 章 L1 的三則範例題（原文抽出），有單測。
+  - 網頁 `web/src/ui/l1View.ts`：每題倒數計時、立即對錯＋正確答案＋講解、矩陣錯格紅框／漏標綠框與參考範圍、通關條件面板。**作答紀錄目前只在記憶體**，重新整理會清除。
+- 下一步：#3 本機進度（localStorage、§6.3–6.4、Leitner、匯出入）。之後依 `docs/roadmap.md`。
+- **待教練確認（已在 PR 說明列出，請浚昇轉達）**：見決策紀錄 2026-12-06「L1 實作的小決定」。
 - Claude GitHub App 與倉庫秘密 `CLAUDE_CODE_OAUTH_TOKEN` 若尚未設定，`@claude` 不會成功；這兩步只能由浚昇在 GitHub 設定，其他人不能複製秘密值。
 
 ---
@@ -46,8 +55,8 @@
 
 依 `docs/roadmap.md` 與 GitHub 議題，對應規格 L1–L9 與第 7 章驗收：
 
-1. **#1** 13×13 範圍矩陣元件（手機可點、滑動塗色，第 7 章第 5 項、§0.2）。
-2. **#2** L1 練習與即時評分（第 4 章 L1、§2、§5.1 L1）。這是第一個可玩版本。
+1. ~~**#1** 13×13 範圍矩陣元件~~（已完成）。
+2. ~~**#2** L1 練習與即時評分~~（已完成）。
 3. **#3** 本機進度、通關、錯題與 Leitner 複習（§6.3–6.4、§5.3）。
 4. **L2** 3bet 與面對 3bet（第 4 章 L2、§5.1 L2）。
 5. **公式與分類單測**（第 7 章第 2–3 項），可與 L4／L5／L6／L8 一併或先做。
@@ -76,6 +85,7 @@
 - **2026-12-06 技術棧對齊星球傳說。** TypeScript + Vite + Vitest + `tsc`，UI 不引入 React，減少新依賴，CI 慣例一致。
 - **2026-12-06 本檔的用途。** 讓浚昇在其他助手額度用完時，仍可用手機 Claude App 的 Code，或在 issue／PR 留言 `@claude`，由 Claude 依本檔單獨繼續。
 - **2026-12-06 教練回覆規格四則澄清（已同步修訂版規格）。** （1）正式欄位統一為 `answer.range_ref`，`answer_ref` 是舊寫法；載入器把舊寫法當別名，新題庫一律寫 `range_ref`。（2）第 3.3 節重複的空標題已刪除。（3）以 `ranges.json` 為準；§6.2 已補上頂層 `matrix_layout` 與各範圍 `total_pct`（非 F 動作百分比總和），並註明僅示意。倉庫中的 `ranges.json` 與教練檔位元組相同、沒有改動。（4）格子代碼為六碼：`R`、`C`、`3`、`4`、`5`、`F`（`5`＝5bet／全下，用於 `vs_4bet`），以 §0.2 為準。先前實作（當同義、兩種結構都接受、照六碼）已獲教練確認正確。
+- **2026-12-06 L1 實作的小決定（#1、#2）。**（1）L1-E 的 ISO 選項文字照題型表寫「ISO（4bb）」；但教學要點寫「4bb + 每位 limper 1bb」（一位 limper 會是 5bb），兩處不一致，待教練確認。（2）L1-E 只出 HJ／CO／BTN；「SB/BB 同理，可用 BTN 範圍」有兩種讀法，且 BB 面對 limp 可免費過牌、棄牌不合理，先不出題，待教練確認。（3）L1-E 加了「跟著 limp」干擾選項（規格：limp/call 永遠不是正確答案），選它會附上 limp 註記。（4）`reason` 三條規則都不符（例如範圍內的核心牌、範圍外的邊緣牌）時，補一句不含變數的說明，避免講解空白。新增層 `added_layer_desc` 用查表算出的新增手牌清單（超過 12 手只列前 12 手）。（5）L1-D 題庫依 §0.1 行動順序與 L1 答案鍵出 10 題。（6）通關③「L1-A 平均 ≤ 6 秒」取 L1-A／E 近 50 題視窗內的 L1-A 題，逾時以 8 秒計；②「連續 2 次」取各位置最近幾次矩陣題的連續通過數。（7）§2.5「10 題內不重複」以手牌為單位、跨位置共用。（8）程式產生的題目 id 用 `L1-A-UTG-KQo` 這種可讀格式，方便「近 50 題至少 40 題不同」計算。
 
 ---
 

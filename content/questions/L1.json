@@ -1,0 +1,105 @@
+[
+  {
+    "id": "L1-A-0001",
+    "level": 1,
+    "type": "single_choice",
+    "time_limit_s": 8,
+    "difficulty": 1,
+    "stem": {
+      "pos": "UTG",
+      "hand": "KQo",
+      "situation": "folded_to_hero"
+    },
+    "prompt_zh": "你在 UTG，前面沒人，手牌 KQo。怎麼做？",
+    "options": [
+      {
+        "key": "R",
+        "label_zh": "加注 2.5bb"
+      },
+      {
+        "key": "F",
+        "label_zh": "棄牌"
+      }
+    ],
+    "answer": {
+      "kind": "exact",
+      "value": "R",
+      "range_ref": "RFI_UTG"
+    },
+    "explain": {
+      "template_id": "L1.rfi.wrong",
+      "vars": {
+        "hand": "KQo",
+        "pos": "UTG",
+        "correct_action_zh": "加注 2.5bb",
+        "pct": 13.3,
+        "combos": 176
+      }
+    }
+  },
+  {
+    "id": "L1-A-0002",
+    "level": 1,
+    "type": "single_choice",
+    "time_limit_s": 8,
+    "difficulty": 2,
+    "stem": {
+      "pos": "HJ",
+      "hand": "66",
+      "situation": "folded_to_hero"
+    },
+    "prompt_zh": "你在 HJ，前面全棄牌，手牌 66。怎麼做？",
+    "options": [
+      {
+        "key": "R",
+        "label_zh": "加注 2.5bb"
+      },
+      {
+        "key": "F",
+        "label_zh": "棄牌"
+      }
+    ],
+    "answer": {
+      "kind": "exact",
+      "value": "R",
+      "range_ref": "RFI_HJ"
+    },
+    "explain": {
+      "template_id": "L1.rfi.wrong",
+      "vars": {
+        "hand": "66",
+        "pos": "HJ",
+        "correct_action_zh": "加注 2.5bb",
+        "pct": 16.4,
+        "combos": 218
+      }
+    }
+  },
+  {
+    "id": "L1-B-0001",
+    "level": 1,
+    "type": "matrix_click",
+    "time_limit_s": 180,
+    "difficulty": 3,
+    "stem": {
+      "pos": "BTN"
+    },
+    "prompt_zh": "請在矩陣上標出 BTN 的 RFI 範圍（R=加注，F=棄牌）。",
+    "codes_allowed": [
+      "R",
+      "F"
+    ],
+    "answer": {
+      "kind": "matrix",
+      "range_ref": "RFI_BTN"
+    },
+    "grading": {
+      "max_wrong_cells": 3,
+      "wrong_must_be_borderline": true
+    },
+    "explain": {
+      "template_id": "L1.matrix.wrong",
+      "vars": {}
+    }
+  }
+]
