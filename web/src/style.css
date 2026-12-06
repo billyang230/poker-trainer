@@ -1,11 +1,11 @@
 :root {
   color-scheme: dark;
-  --bg: #0b241c;
-  --felt: #0f3d2e;
+  --bg: #12161d;
+  --felt: #1b2230;
   --ink: #f4efe4;
-  --muted: #c9d5ce;
+  --muted: #c8cdd6;
   --accent: #e7c56a;
-  --card: #16382c;
+  --card: #1c2330;
   --line: rgba(244, 239, 228, 0.14);
   font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
 }
@@ -14,7 +14,7 @@
 
 html, body {
   margin: 0;
-  background: radial-gradient(circle at top, #164a38, var(--bg) 55%);
+  background: radial-gradient(circle at top, #243047, var(--bg) 55%);
   color: var(--ink);
   min-height: 100%;
 }
@@ -97,7 +97,7 @@ body {
 select, .btn {
   font: inherit;
   color: var(--ink);
-  background: #0d2e23;
+  background: #161c26;
   border: 1px solid var(--line);
   border-radius: 0.6rem;
   padding: 0.5rem 0.75rem;
@@ -125,7 +125,7 @@ select, .btn {
   --code-4: #0072b2;
   --code-5: #f0e442;
   --code-C: #009e73;
-  --code-F: #2a3b35;
+  --code-F: #2f3542;
 }
 
 .matrix-wrap {
@@ -173,7 +173,7 @@ select, .btn {
 .cell:disabled { cursor: default; opacity: 1; color: #fff; }
 .cell .hand { font-weight: 600; letter-spacing: -0.02em; }
 .cell .code { font-size: 0.8em; opacity: 0.85; margin-top: 0.12em; }
-.cell[data-code="F"] { color: #a9b8b1; }
+.cell[data-code="F"] { color: #aab1bd; }
 .cell[data-code="F"] .code { opacity: 0.45; }
 .cell[data-code="R"] { background: var(--code-R); }
 .cell[data-code="3"] { background: var(--code-3); color: #1a0d16; }
