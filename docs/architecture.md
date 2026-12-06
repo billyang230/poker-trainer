@@ -3,7 +3,7 @@
 文件日期：2026-12-06（台北時間，Asia/Taipei）
 狀態：已選定方案 A（公開儲存庫 `billyang230/poker-trainer`），以 GitHub Pages 部署，不使用 Vercel／Supabase／Railway 或任何付費方案。
 
-本專案是手機友善的網頁德州撲克練習工具。目標是由淺入深的教學與反覆練習，讓學習者最後能在 Natural8（N8）的 NL2 6-max 穩定獲利。課程規格由教練 Ace 整理後以資料檔（JSON／Markdown）投入，不必改引擎。
+本專案是手機友善的網頁德州撲克練習工具。目標是由淺入深的教學與反覆練習，讓學習者最後能在 Natural8（N8）的 NL2 6-max 穩定獲利。**教學、範圍、評分與通關以 `docs/course_spec.md`（教練規格 v1.0）為準**；機器可讀範圍在 `content/ranges/ranges.json`。
 
 ---
 
@@ -77,38 +77,20 @@ poker-trainer/
 
 ## 3. 資料格式
 
-課程與範圍都是資料，不是寫死在程式裡。教練 Ace 的規格到達後，以新增或替換 `content/` 檔案為主；引擎與評分器維持穩定。暫定範圍必須標 `provisional: true`，教練確認後才能改成 `false`。
+課程與範圍都是資料，不是寫死在程式裡。範圍與關卡以 `docs/course_spec.md` 與 `content/ranges/ranges.json` 為準；引擎與評分器維持穩定。沒有教練新規格，不得改已確認的手牌清單。
 
-### 3.1 範圍矩陣（`content/ranges/*.json`）
+### 3.1 範圍矩陣（`content/ranges/ranges.json`）
 
-```ts
-type Position = "UTG" | "HJ" | "CO" | "BTN" | "SB" | "BB";
-type RangeAction = "RFI" | "VS_OPEN" | "VS_3BET" | "VS_4BET";
+結構與代碼以課程規格 **§6.2、§0.2、第 3 章** 為準，不要用本節舊草稿覆寫該檔。載入與驗證在 `src/ranges.ts`，抽水常數在 `src/constants.ts`（`RAKE_PCT = 0.05`）。
 
-interface RangeChart {
-  id: string;                 // 例如 "rfi-6max-utg"
-  game: "holdem";
-  tableSize: 6;
-  action: RangeAction;
-  position: Position;
-  vsPosition?: Position;      // 面對誰的加注／3bet 時才需要
-  stakes: "NL2";
-  provisional: boolean;
-  source: string;             // "coach-2026-12-06" 或 "provisional-one-notch-looser-than-UTG"
-  spec: string;               // 人類可讀的範圍字串，例如 "77+, A2s-AKs, …"
-  notchAdded?: string[];      // 相對前一個位置多出來的手牌（暫定檔使用）
-  hands: string[];            // 正規化後的手牌："AA"、"AKs"、"AKo"（不含具體花色）
-  comboCount: number;         // 組合數（對子 6、同花 4、異花 12）
-  percentOfHands: number;     // comboCount / 1326 * 100
-}
-```
-
-手牌字串一律先正規化再比對（較高點數在前、同花加 `s`、異花加 `o`、對子兩碼）。索引見 `content/ranges/index.json`。BB 沒有 RFI 表。
-
-第一批 6-max RFI（NL2）：
-
-- **UTG**（教練確認，2026-12-06）：`77+, A2s-AKs, KQs, KJs, KTs, QJs, JTs, ATo+, KQo`（約 13.3%）。
-- **HJ／CO／BTN／SB**（暫定）：每個位置比前一個位置「放寬一檔」。檔次內容寫在各檔的 `notchAdded` 與 `spec`，教練規格到達後整份替換。目前暫定頻率約為 HJ 16.7%、CO 21.4%、BTN 27.3%、SB 34.8%。BTN／SB 在 NL2 實戰通常更寬，這批刻意保守，只是為了先做出可練習的版本。
+- 頂層：`version`、`rank_order`（必須是 `AKQJT98765432`）、可選的 `matrix_layout`、`ranges`。
+- 每個範圍：`desc`、`actions`（代碼 → 手牌清單）、`combos`、`pct`、可選 `total_pct`、`matrix`（13×13，共 169 格）、`borderline`。
+- 格子代碼：`R` 開池加注、`3` 3bet、`4` 4bet、`5` 5bet（全下）、`C` 跟注、`F` 棄牌。一個手牌恰好一個代碼。
+- 佈局：`i == j` 對子，`i < j` 同花（右上），`i > j` 不同花（左下）。
+- 已入庫的範圍 id：`RFI_UTG`、`RFI_HJ`、`RFI_CO`、`RFI_BTN`、`RFI_SB`、`BB_vs_BTN`、`SB_vs_BTN_3bet`、`BTN_vs_CO_open`、`UTG_vs_3bet`、`CO_vs_BTN_3bet`、`BTN_vs_BB_3bet`、`vs_4bet`。
+- 包含關係：`RFI_UTG ⊂ RFI_HJ ⊂ RFI_CO ⊂ RFI_BTN`，且 `RFI_SB ⊂ RFI_BTN`。
+- 實際頻率（第 3.1 表）：UTG 13.3%、HJ 16.4%、CO 26.7%、BTN 42.1%、SB 38.2%。不得用名目百分比反推手牌。
+- 先前暫定分檔已刪除。規格未提供的情境（例如 BB 對 UTG）不要自造範圍。
 
 ### 3.2 課程與關卡（`content/lessons/`，M2 起）
 
@@ -198,7 +180,7 @@ interface ProgressSnapshot {
 
 第一版以規則對照為主，不呼叫外部求解器、不把 GTO 解寫死在程式裡。
 
-1. **翻前範圍題**：把學習者的選擇（單一手牌要不要開、或他塗出的矩陣）與參考 `RangeChart.hands` 比對。落在範圍內卻沒選、或範圍外卻選了，都算錯。解說用模板，例如「UTG 開 77+，66 要等到 HJ」。暫定範圍的解說要註明「暫定，待教練規格」。
+1. **翻前範圍題**：依規格 §2 與第 4 章，把學習者的選擇與 `ranges.json` 對照（單手查 `actions`／矩陣比對整張）。解說用該關講解模板填空。矩陣題通過條件見 §2.2（錯誤格 ≤ 3 且全為邊緣格）。
 2. **情境題**：對照 `correct[]`。可接受的次佳答案標 `acceptable`（算過關但記入複習）。解說文字來自題目資料，不由模型現場編造。
 3. **模擬牌桌的每個決策**：用當下街的參考範圍或啟發式規則打分（例如開牌範圍、面對加注的持續範圍、延續下注的授權條件）。權益數字只作為解說輔助，例如「你在這張公共牌對這個範圍大約有 35% 權益」，不單獨當對錯標準。
 4. **權益**：蒙地卡羅在 Web Worker 進行。固定種子時測試必須可重現；正式練習可用非決定性種子。迭代次數預設約 2 萬–5 萬，以手機在數百毫秒內出數為準，可在設定調高。
@@ -301,8 +283,8 @@ Node 版本讀 `.nvmrc`，安裝用 `npm ci`。不在 CI 登入任何外部雲�
 每則議題都應小到 Claude Code 一次 run 可以完成，並附驗收條件。完整清單與優先順序見 `docs/roadmap.md`。摘要：
 
 - **M0 骨架**：套件、CI、Pages、文件、範圍資料檔、空的網頁入口。本階段由維護者提交，不經 Claude。
-- **M1 第一個可玩版本**：6-max 翻前 RFI 13×13 練習（UTG 用教練範圍；其他位置用暫定範圍）、即時評分與解說、本機進度與通關。
-- **M2 課程框架**：關卡資料、解鎖、翻前情境題（vs 加注／3bet）、錯題本初版。
+- **L1 第一個可玩版本**：依 `docs/course_spec.md` 第 4 章 L1 與第 5.1 節，做 6-max RFI 練習、矩陣評分與通關。
+- **L2**：3bet 與面對 3bet（第 4 章 L2）。其後依 L3–L9 與第 7 章驗收清單推進，見 `docs/roadmap.md`。
 - **M3 翻後基礎**：手牌評價器、權益 Worker、翻後情境題。
 - **M4 模擬牌桌**：六人桌狀態機、六種 NL2 機器人、即時評分、十萬手健全性模擬。
 - **M5 打磨**：弱點統計、PWA、對 3bet 範圍練習、接入教練完整課程規格。
