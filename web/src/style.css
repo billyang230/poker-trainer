@@ -223,3 +223,68 @@ select, .btn {
 .swatch[data-code="4"] { background: var(--code-4); }
 .swatch[data-code="5"] { background: var(--code-5); color: #1b1a05; }
 .swatch[data-code="C"] { background: var(--code-C); }
+
+/* ── 分頁與 L1 練習 ─────────────────────────────────────── */
+
+.tabs { display: flex; gap: 0.4rem; margin-top: 0.5rem; }
+.tab {
+  flex: 1;
+  font: inherit;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.55rem 0.8rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.tab[aria-selected="true"] { color: #1b1608; background: var(--accent); border-color: transparent; font-weight: 700; }
+
+.menu { display: grid; gap: 0.6rem; }
+.menu-item {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.75rem 0 0.2rem;
+  border-top: 1px solid var(--line);
+}
+.menu-item .row { margin-top: 0.35rem; }
+
+.qhead { display: flex; justify-content: space-between; align-items: baseline; }
+.timer { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent); }
+.timebar { height: 4px; background: var(--line); border-radius: 2px; margin: 0.4rem 0 0.2rem; overflow: hidden; }
+.timebar-fill { height: 100%; width: 100%; background: var(--accent); transition: width 0.2s linear; }
+.timebar.low .timebar-fill { background: #ff6b5b; }
+
+.prompt { font-size: 1.15rem !important; line-height: 1.5; margin: 0.7rem 0 !important; }
+
+.options { display: grid; gap: 0.5rem; }
+.options.grid3 { grid-template-columns: repeat(3, 1fr); }
+.option { min-height: 3.25rem; font-size: 1.05rem; }
+.option.is-correct, .option.is-correct:disabled { background: #1f6b47; border-color: #3bff8a; opacity: 1; }
+.option.is-wrong, .option.is-wrong:disabled { background: #6b2a22; border-color: #ff6b5b; opacity: 1; }
+
+.order-picked {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.6rem;
+  min-height: 1.6rem;
+  margin: 0.8rem 0 0;
+  padding-left: 1.2rem;
+  font-weight: 700;
+}
+
+.feedback:empty { display: none; }
+.feedback { margin-top: 1rem; padding-top: 0.6rem; border-top: 1px solid var(--line); }
+.verdict { font-size: 1.2rem; font-weight: 800; margin: 0.2rem 0; }
+.verdict.ok { color: #6ee7a8; }
+.verdict.ng { color: #ff8a7a; }
+.explain { background: rgba(0, 0, 0, 0.18); border-radius: 0.6rem; padding: 0.6rem 0.75rem; }
+.big { font-size: 2.4rem; font-weight: 800; margin: 0.2rem 0; }
+
+.checks { list-style: none; padding: 0; margin: 0; }
+.checks li { display: flex; gap: 0.6rem; padding: 0.5rem 0; border-top: 1px solid var(--line); }
+.checks li:first-child { border-top: 0; }
+.checks .mark { width: 1.2rem; text-align: center; color: var(--muted); font-weight: 800; }
+.checks li.ok .mark { color: #6ee7a8; }
+
+[hidden] { display: none !important; }
