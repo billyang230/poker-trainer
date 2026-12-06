@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f3d2e" />
+  <meta name="description" content="手機友善的德州撲克練習工具，目標是 Natural8 NL2 6-max。" />
+  <title>Poker Trainer</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">NL2 6-max 練習</p>
+      <h1>Poker Trainer</h1>
+      <p class="lead">由淺入深的德州撲克練習。第一版先做翻前開加注（RFI）範圍練習，之後再加入情境題與模擬牌桌。</p>
+    </header>
+    <section class="card" aria-labelledby="status-title">
+      <h2 id="status-title">目前狀態</h2>
+      <p>網站骨架已上線，練習關卡還在開發。範圍資料已經放進倉庫：UTG 為教練確認版，其他位置為暫定。</p>
+      <p class="muted">目標：在 Natural8 的 NL2 六人桌穩定獲利。</p>
+    </section>
+    <section class="card" aria-labelledby="range-title">
+      <h2 id="range-title">第一關預告：RFI 範圍</h2>
+      <ul id="range-summary" class="summary"></ul>
+    </section>
+  </main>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

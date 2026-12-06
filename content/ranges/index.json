@@ -1,0 +1,46 @@
+{
+  "formatVersion": 1,
+  "tableSize": 6,
+  "action": "RFI",
+  "stakes": "NL2",
+  "positions": [
+    "UTG",
+    "HJ",
+    "CO",
+    "BTN",
+    "SB"
+  ],
+  "charts": [
+    {
+      "id": "rfi-6max-utg",
+      "position": "UTG",
+      "provisional": false,
+      "file": "rfi-6max-utg.json"
+    },
+    {
+      "id": "rfi-6max-hj",
+      "position": "HJ",
+      "provisional": true,
+      "file": "rfi-6max-hj.json"
+    },
+    {
+      "id": "rfi-6max-co",
+      "position": "CO",
+      "provisional": true,
+      "file": "rfi-6max-co.json"
+    },
+    {
+      "id": "rfi-6max-btn",
+      "position": "BTN",
+      "provisional": true,
+      "file": "rfi-6max-btn.json"
+    },
+    {
+      "id": "rfi-6max-sb",
+      "position": "SB",
+      "provisional": true,
+      "file": "rfi-6max-sb.json"
+    }
+  ],
+  "notes": "UTG is coach-confirmed (2026-12-06). HJ/CO/BTN/SB are provisional: each position is one notch looser than the previous. Replace when the full coach spec arrives. BB does not have an RFI chart."
+}

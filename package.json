@@ -1,0 +1,23 @@
+{
+  "name": "poker-trainer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mobile-friendly web Texas Hold'em practice trainer (NL2 6-max)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc -p web/tsconfig.json --noEmit",
+    "web:dev": "vite web",
+    "web:build": "vite build web",
+    "web:preview": "vite preview web"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.0",
+    "vite": "^5.4.0",
+    "vitest": "^2.1.0"
+  }
+}
