@@ -201,7 +201,7 @@ export function renderL1View(root: HTMLElement): void {
     root.replaceChildren(
       h('section', { class: 'card question' },
         h('div', { class: 'qhead' },
-          h('span', { class: 'muted small' }, `${kind} · 第 ${round.index + 1}／${round.total} 題`),
+          h('span', {}, h('span', { class: 'qtag' }, kind), h('span', { class: 'muted small' }, `　第 ${round.index + 1}／${round.total} 題`)),
           timerEl,
         ),
         bar,
@@ -246,7 +246,7 @@ export function renderL1View(root: HTMLElement): void {
       const marks = new Map<string, CellMark>();
       for (const w of m.wrong_cells) marks.set(w.hand, w.expected === 'R' ? 'missed' : 'wrong');
       matrix?.setMarks(marks);
-      parts.push(h('p', { class: 'muted small' }, '紅框：多標（應棄牌）；綠框：漏標（應加注）。'));
+      parts.push(h('p', { class: 'muted small' }, '✕ 紅白框：多標（應棄牌）；＋ 藍框：漏標（應加注）。'));
     }
     if (!result.correct || q.type !== 'matrix_click') parts.push(richText(ex.text));
 
@@ -300,7 +300,7 @@ export function renderL1View(root: HTMLElement): void {
 function passCard(): HTMLElement {
   const r = checkL1Pass(attempts);
   const item = (ok: boolean, label: string, detail: string) =>
-    h('li', { class: ok ? 'ok' : '' }, h('span', { class: 'mark', 'aria-hidden': 'true' }, ok ? '✓' : '·'),
+    h('li', { class: ok ? 'ok' : '' }, h('span', { class: 'mark', 'aria-hidden': 'true' }, '✓'),
       h('div', {}, label, h('div', { class: 'muted small' }, detail)));
   return h('section', { class: 'card' },
     h('h2', {}, r.passed ? 'L1 通關！' : 'L1 通關條件'),

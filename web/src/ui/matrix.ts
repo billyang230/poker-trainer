@@ -35,7 +35,7 @@ export interface MatrixHandle {
   getValue(): Matrix;
   setValue(value: Matrix): void;
   setReadOnly(readOnly: boolean): void;
-  /** 標記錯格（紅框）與漏標（綠框）；傳 null 清除。 */
+  /** 標記多標（紅白框＋✕）與漏標（藍框＋＋）；傳 null 清除。 */
   setMarks(marks: ReadonlyMap<string, CellMark> | null): void;
 }
 
