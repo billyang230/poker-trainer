@@ -1,6 +1,7 @@
-<!-- 倉庫註記（2026-12-06）：本檔為教練 Ace 的課程規格 v1.0 原文，放入公開倉庫 docs/course_spec.md。
-機器可讀範圍在 content/ranges/ranges.json（與第 3 章一致，由教練同一程式產生）。
+<!-- 倉庫註記（2026-12-06）：本檔為教練 Ace 的課程規格原文，放入公開倉庫 docs/course_spec.md。
+機器可讀範圍在 content/ranges/ranges.json（與第 3 章、第 6.2 節相同；以 ranges.json 為準，§6.2 僅示意）。
 原文提到的 `/workspace/poker/ranges.json` 是產出時的本機路徑，實作請改讀本倉庫的範圍檔。
+正式欄位為 `answer.range_ref`；舊寫法 `answer_ref` 由載入器當別名接受，新題庫一律寫 range_ref。
 除本註記外，不改動原文。 -->
 
 # Texas Hold'em NL2 練習遊戲 — 課程規格書（course_spec）
@@ -518,9 +519,6 @@ BTN 開池後被 BB 3bet 到 10bb。代碼：`4` / `C` / `F`；4bet 詐唬：A5s
 {"vs_4bet":{"5":["AA","AKs","AKo","KK","QQ"]}}
 ```
 
-### 3.3 一致性驗證結果（由產生器程式自動檢查）
-
-
 ### 3.3 一致性驗證結果
 
 本文件完成後，另以獨立腳本（只讀取本檔 Markdown，不使用產生器的資料）逐項驗證，結果如下，全部通過：
@@ -543,7 +541,7 @@ BTN 開池後被 BB 3bet 到 10bb。代碼：`4` / `C` / `F`；4bet 詐唬：A5s
 ## 4. 各關卡規格（L1–L9）
 
 > 每關包含：教學要點、題型、答案鍵／評分規則、錯誤講解模板、範例題（JSON，含答案）。
-> 範例題中的 `answer_ref` 表示「查第 3 章的範圍表」；`explain.vars` 為講解模板要填入的變數。
+> 範例題中的 `answer.range_ref` 表示「查第 3 章的範圍表」；`explain.vars` 為講解模板要填入的變數。
 > 講解模板中的 `{變數}` 由程式以題目資料填入。
 
 ### L1 — 起手牌與位置（RFI）
@@ -593,7 +591,7 @@ BTN 開池後被 BB 3bet 到 10bb。代碼：`4` / `C` / `F`；4bet 詐唬：A5s
     "stem": {"pos": "UTG", "hand": "KQo", "situation": "folded_to_hero"},
     "prompt_zh": "你在 UTG，前面沒人，手牌 KQo。怎麼做？",
     "options": [{"key": "R", "label_zh": "加注 2.5bb"}, {"key": "F", "label_zh": "棄牌"}],
-    "answer": {"kind": "exact", "value": "R", "answer_ref": "RFI_UTG"},
+    "answer": {"kind": "exact", "value": "R", "range_ref": "RFI_UTG"},
     "explain": {"template_id": "L1.rfi.wrong", "vars": {"hand": "KQo", "pos": "UTG", "correct_action_zh": "加注 2.5bb", "pct": 13.3, "combos": 176}}
   },
   {
@@ -601,7 +599,7 @@ BTN 開池後被 BB 3bet 到 10bb。代碼：`4` / `C` / `F`；4bet 詐唬：A5s
     "stem": {"pos": "HJ", "hand": "66", "situation": "folded_to_hero"},
     "prompt_zh": "你在 HJ，前面全棄牌，手牌 66。怎麼做？",
     "options": [{"key": "R", "label_zh": "加注 2.5bb"}, {"key": "F", "label_zh": "棄牌"}],
-    "answer": {"kind": "exact", "value": "R", "answer_ref": "RFI_HJ"},
+    "answer": {"kind": "exact", "value": "R", "range_ref": "RFI_HJ"},
     "explain": {"template_id": "L1.rfi.wrong", "vars": {"hand": "66", "pos": "HJ", "correct_action_zh": "加注 2.5bb", "pct": 16.4, "combos": 218}}
   },
   {
@@ -677,7 +675,7 @@ BTN 開池後被 BB 3bet 到 10bb。代碼：`4` / `C` / `F`；4bet 詐唬：A5s
     "stem": {"spot_id": "BB_vs_BTN", "hero_pos": "BB", "open_pos": "BTN", "open_size_bb": 2.5, "hand": "A5s"},
     "prompt_zh": "BTN 開池 2.5bb，你在 BB，手牌 A5s。怎麼做？",
     "options": [{"key": "3", "label_zh": "3bet 到 10bb"}, {"key": "C", "label_zh": "跟注"}, {"key": "F", "label_zh": "棄牌"}],
-    "answer": {"kind": "exact", "value": "3", "answer_ref": "BB_vs_BTN"},
+    "answer": {"kind": "exact", "value": "3", "range_ref": "BB_vs_BTN"},
     "explain": {"template_id": "L2.vs_open.wrong", "vars": {"hand": "A5s", "hero_pos": "BB", "open_pos": "BTN", "correct_action_zh": "3bet", "bluff_type": "suited_ax"}}
   },
   {
@@ -685,7 +683,7 @@ BTN 開池後被 BB 3bet 到 10bb。代碼：`4` / `C` / `F`；4bet 詐唬：A5s
     "stem": {"spot_id": "CO_open_vs_BTN_3bet", "hero_pos": "CO", "villain_pos": "BTN", "three_bet_size_bb": 7.5, "hand": "AJs"},
     "prompt_zh": "你在 CO 開池 2.5bb，BTN 3bet 到 7.5bb，你拿 AJs。怎麼做？",
     "options": [{"key": "4", "label_zh": "4bet 到 22bb"}, {"key": "C", "label_zh": "跟注"}, {"key": "F", "label_zh": "棄牌"}],
-    "answer": {"kind": "exact", "value": "C", "answer_ref": "CO_vs_BTN_3bet"},
+    "answer": {"kind": "exact", "value": "C", "range_ref": "CO_vs_BTN_3bet"},
     "explain": {"template_id": "L2.vs_3bet.wrong", "vars": {"hand": "AJs", "correct_action_zh": "跟注", "bluff_note": "，再加 A5s/A4s 當少量詐唬"}}
   },
   {
@@ -1362,18 +1360,22 @@ BTN 開池後被 BB 3bet 到 10bb。代碼：`4` / `C` / `F`；4bet 詐唬：A5s
 {
   "version": "1.0",
   "rank_order": "AKQJT98765432",
+  "matrix_layout": "row i, col j; i==j pair; i<j suited; i>j offsuit",
   "ranges": {
     "RFI_UTG": {
       "desc": "string",
       "actions": {"R": ["77", "88", "..."]},
       "combos": {"R": 176},
       "pct": {"R": 13.3},
+      "total_pct": 13.3,
       "matrix": [["R","R","..."], "...13 列，每列 13 格..."],
       "borderline": ["JTs", "..."]
     }
   }
 }
 ```
+
+> 以 `ranges.json` 為準；本節僅示意結構。`total_pct` 為所有非 F 動作的百分比總和。
 
 ### 6.3 作答紀錄
 
@@ -1463,7 +1465,7 @@ def grade(q, resp):
    - 精確勝率：翻牌 9 outs = 34.97%；轉牌 8 outs = 17.39%；
    - `implied W`：`C=6, eq=8/46, pot_now=18` → `10.5`；`C=2.5, eq=0.118, pot_now=4` → `14.7`。
 3. 分類函式單測：第 4 章 L4 的 13 個牌面對照表全部通過；L8 的 `classify_player` 對 `(40,8,2,120)=station`、`(12,10,2,100)=nit`、`(40,30,13,100)=maniac`、`(21,17,6,100)=tag`、`(27,21,9,100)=lag`。
-4. 題庫一致性：所有範例題的 `answer.value` 與 `answer_ref/answer_fn` 結果一致。
+4. 題庫一致性：所有範例題的 `answer.value` 與 `answer.range_ref/answer_fn` 結果一致。
 5. UI：矩陣點選需支援手機（觸控滑動連續塗色），且每格顯示手牌名稱；顏色建議 R/3/4/5/C/F 各一色並附文字（色盲友善）。
 6. 所有講解模板的變數都必須有值（缺值則視為錯誤，不能顯示 `{var}`）。
 

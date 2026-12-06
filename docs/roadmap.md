@@ -53,7 +53,7 @@
 
 - `required_equity(6,4)=28.57%`；`bluff_fraction(1,1)=33.33%`、`(1,0.5)=25%`；`MDF(1,0.5)=66.67%`；翻牌 9 outs = 34.97%；轉牌 8 outs = 17.39%；`implied W` 兩則範例（第 7 章第 2 項）。
 - L4 的 13 個牌面對照表；L8 `classify_player` 的五則範例（第 7 章第 3 項）。
-- 所有範例題的 `answer.value` 與查表／`answer_fn` 一致（第 7 章第 4 項）。注意規格裡同時出現 `answer_ref` 與 `answer.range_ref`，在教練澄清前兩者視為同一意義。
+- 所有範例題的 `answer.value` 與查表／`answer_fn` 一致（第 7 章第 4 項）。正式欄位為 `answer.range_ref`；舊寫法 `answer_ref` 由載入器當別名接受，新題庫一律寫 `range_ref`。
 - 講解模板缺變數視為錯誤（第 7 章第 6 項）。
 
 ---
