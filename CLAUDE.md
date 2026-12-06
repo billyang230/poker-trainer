@@ -36,7 +36,7 @@
 ## 目前進度
 
 - 倉庫已建立為公開倉，CI（test／typecheck／build）與 GitHub Pages 工作流程已就位。入口頁已上線，**練習關卡尚未實作**。
-- 教練規格 v1.0 已入庫：`docs/course_spec.md`、`content/ranges/ranges.json`。載入驗證（第 7 章第 1 項）與 `RAKE_PCT = 0.05`（第 0 章）已有單測。先前暫定的 HJ／CO／BTN／SB 分檔已刪除，改以教練表為準。
+- 教練規格 v1.0 已入庫，並已同步教練對四則澄清的修訂版（`docs/course_spec.md`）。`content/ranges/ranges.json` 與教練檔位元組一致、沒有變動。載入驗證（第 7 章第 1 項）與 `RAKE_PCT = 0.05` 已有單測。題庫載入器接受舊寫法 `answer_ref` 作為 `answer.range_ref` 的別名（`src/questions.ts`）。先前暫定分檔已刪除。
 - 下一步請從 GitHub 議題 #1 開始：13×13 矩陣元件，然後 #2 L1 練習與評分，然後 #3 本機進度。一次只做一個 issue。細節見 `docs/roadmap.md`。
 - Claude GitHub App 與倉庫秘密 `CLAUDE_CODE_OAUTH_TOKEN` 若尚未設定，`@claude` 不會成功；這兩步只能由浚昇在 GitHub 設定，其他人不能複製秘密值。
 
@@ -75,6 +75,7 @@
 - **2026-12-06 教練規格 v1.0 到達，成為唯一標準。** 收到 `docs/course_spec.md` 與 `content/ranges/ranges.json`。UTG 維持 176 組合（13.3%），與先前教練清單相同。HJ／CO／BTN／SB 改用教練表（16.4%／26.7%／42.1%／38.2%），並新增 BB vs BTN、面對 3bet／4bet 等表。包含關係為 `UTG ⊂ HJ ⊂ CO ⊂ BTN` 且 `SB ⊂ BTN`（SB 不是比 BTN 更寬）。抽水常數 `RAKE_PCT = 0.05`。範圍之後只依教練規格更新。
 - **2026-12-06 技術棧對齊星球傳說。** TypeScript + Vite + Vitest + `tsc`，UI 不引入 React，減少新依賴，CI 慣例一致。
 - **2026-12-06 本檔的用途。** 讓浚昇在其他助手額度用完時，仍可用手機 Claude App 的 Code，或在 issue／PR 留言 `@claude`，由 Claude 依本檔單獨繼續。
+- **2026-12-06 教練回覆規格四則澄清（已同步修訂版規格）。** （1）正式欄位統一為 `answer.range_ref`，`answer_ref` 是舊寫法；載入器把舊寫法當別名，新題庫一律寫 `range_ref`。（2）第 3.3 節重複的空標題已刪除。（3）以 `ranges.json` 為準；§6.2 已補上頂層 `matrix_layout` 與各範圍 `total_pct`（非 F 動作百分比總和），並註明僅示意。倉庫中的 `ranges.json` 與教練檔位元組相同、沒有改動。（4）格子代碼為六碼：`R`、`C`、`3`、`4`、`5`、`F`（`5`＝5bet／全下，用於 `vs_4bet`），以 §0.2 為準。先前實作（當同義、兩種結構都接受、照六碼）已獲教練確認正確。
 
 ---
 
