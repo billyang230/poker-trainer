@@ -482,3 +482,120 @@ select, .btn {
 
   .card { break-inside: avoid; }
 }
+
+/* ── 6-max 座位順序圖 ─────────────────────────────────── */
+
+.seat-diagram-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 0.25rem 0 0.5rem;
+}
+.seat-diagram {
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  display: block;
+}
+.seat-table {
+  fill: #141a26;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.seat-table-text {
+  fill: var(--accent);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.seat-table-sub {
+  fill: var(--muted);
+  font-size: 12px;
+}
+.seat-box {
+  fill: #232c3d;
+  stroke: rgba(244, 239, 228, 0.45);
+  stroke-width: 1.5;
+}
+.seat-node.is-btn .seat-box {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.seat-id {
+  fill: #ffffff;
+  font-size: 19px;
+  font-weight: 800;
+}
+.seat-zh {
+  fill: var(--muted);
+  font-size: 11px;
+}
+.seat-badge.pre { fill: #2f5fd0; }
+.seat-badge.post { fill: var(--accent); }
+.seat-badge-text {
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.seat-badge-text.pre { fill: #ffffff; }
+.seat-badge-text.post { fill: #1b1608; }
+.dealer-chip {
+  fill: #ffffff;
+  stroke: #1b1608;
+  stroke-width: 1.5;
+}
+.dealer-chip-text {
+  fill: #1b1608;
+  font-size: 13px;
+  font-weight: 900;
+}
+.clockwise-arc {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.8;
+}
+.clockwise-arrow-head { fill: var(--muted); }
+.clockwise-text {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.seat-legend {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0 0.4rem;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.seat-legend li { display: flex; align-items: center; gap: 0.45rem; }
+.seat-key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.6rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.seat-key.pre { background: #2f5fd0; color: #fff; }
+.seat-key.post { background: var(--accent); color: #1b1608; }
+
+.seat-caption {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0.3rem 0 0;
+}
+.dealer-inline {
+  display: inline-grid;
+  place-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #1b1608;
+  font-size: 0.75rem;
+  font-weight: 900;
+  margin: 0 0.15rem;
+  vertical-align: -0.15rem;
+}
