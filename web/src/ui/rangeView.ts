@@ -5,6 +5,7 @@ import { RANGE_IDS, type ActionCode, type RangeId } from '../../../src/ranges';
 import { RANGES } from '../data';
 import { button, h } from './dom';
 import { createLegend, createMatrix } from './matrix';
+import { createSeatDiagram } from './seatsView';
 
 function codesIn(id: RangeId): ActionCode[] {
   const chart = RANGES.ranges[id]!;
@@ -51,6 +52,7 @@ export function renderRangeView(root: HTMLElement): void {
   });
 
   root.replaceChildren(
+    createSeatDiagram(),
     h('section', { class: 'card' },
       h('h2', {}, '參考範圍'),
       h('label', { class: 'field' }, '範圍 ', select),
